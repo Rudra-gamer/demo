@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>home</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="nav container">
+            <a class="brand" href="/">MyApp</a>
+            <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+            <div class="nav-links">
+                <a class="nav-link" href="#">Home</a>
+                <a class="nav-link" href="#">About</a>
+            </div>
+        </nav>
+    </header>
+    <main class="container">
+        <div class="page-head">
+            <h1>People</h1>
+            <p class="lead">A short directory of sample people rendered as modern, responsive cards.</p>
+        </div>
+        <% const items=Array.isArray(obj) ? obj : (obj ? [obj] : []); %>
+            <% if(items.length===0) { %>
+                <p class="empty">No items to display.</p>
+                <% } else { %>
+                    <section class="cards" aria-label="People list">
+                        <% items.forEach((item)=> { %>
+                            <article class="card">
+                                <div class="card-body">
+                                    <div class="avatar" aria-hidden="true"><span>
+                                            <%= item.name.charAt(0) %>
+                                        </span></div>
+                                    <div class="card-content">
+                                        <h2 class="card-title">
+                                            <%= item.name %>
+                                        </h2>
+                                        <p class="meta">Age: <%= item.age %> • <span class="city">
+                                                    <%= item.city %>
+                                                </span><span class="profession">
+                                                    <%= item.profession %>
+                                                </span></p>
+                                    </div>
+                                </div>
+                            </article>
+                            <% }) %>
+                    </section>
+                    <% } %>
+    </main>
+    <script>
+        // Mobile nav toggle
+        const btn = document.querySelector('.nav-toggle');
+        const links = document.querySelector('.nav-links');
+        if (btn && links) {
+            btn.addEventListener('click', () => links.classList.toggle('open'));
+        }
+    </script>
+    <%- include('partials/footer') %>
+</body>
+
+</html>
